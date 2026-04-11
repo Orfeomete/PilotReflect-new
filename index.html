@@ -60,19 +60,22 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px
 .lang-btn{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1px;padding:3px 10px;border-radius:2px;cursor:pointer;background:var(--s2);border:1px solid var(--border2);color:var(--navy);transition:all .15s;}
 .lang-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
 
-.layout{display:flex;min-height:calc(768px - 26px - 46px);}
-
-.sidebar{width:196px;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;min-height:100%;}
-.sid-label{padding:10px 10px 4px;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:1.2px;font-weight:600;}
+.layout{display:flex;height:calc(768px - 26px - 46px);}
+.sidebar{width:196px;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;background:var(--bg);display:flex;flex-direction:column;}
+#dashboard{flex:1;display:flex;flex-direction:column;}
+#dashboard.active{display:flex;}
+#dashboard .g2{flex:1;align-items:stretch;}
+#dashboard .g2 .panel{display:flex;flex-direction:column;}
 .sitem{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:1px 5px;border-radius:3px;font-size:11px;font-family:var(--mono);color:var(--muted);cursor:pointer;border:1px solid transparent;transition:all .1s;}
 .sitem:hover{background:var(--s2);color:var(--navy);}
 .sitem.active{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd);font-weight:600;}
 .sitem svg{width:13px;height:13px;flex-shrink:0;stroke-width:2;}
 .sbadge{margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:600;background:var(--amber-bg);color:var(--amber);padding:1px 5px;border-radius:2px;border:1px solid var(--amber-bd);}
 .sid-foot{margin-top:auto;padding:10px;border-top:1px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--dim);line-height:1.8;}
+.sid-label{padding:10px 10px 4px;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:1.2px;font-weight:600;}
+.sid-foot{margin-top:auto;padding:10px;border-top:1px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--dim);line-height:1.8;}
 .sid-foot strong{color:var(--muted);}
-
-.main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;background:var(--bg);}
 
 /* ── FLIGHT BANNER ── */
 .flight-banner{background:var(--navy);border-radius:4px;padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
