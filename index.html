@@ -7,129 +7,123 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:      #F5F7FA;
-  --s1:      #FFFFFF;
-  --s2:      #EEF1F6;
-  --s3:      #E3E8F0;
-  --border:  #C8D0DC;
-  --border2: #A8B4C4;
-  --text:    #111827;
-  --muted:   #4B5563;
-  --dim:     #9CA3AF;
-  --navy:    #1D3557;
-  --blue:    #1A6FB5;
-  --blue-bg: #EAF2FB;
-  --blue-bd: #A8CCEA;
-  --green:   #1A7A3F;
-  --green-bg:#E6F5EC;
-  --green-bd:#8FD0AA;
-  --amber:   #92600A;
-  --amber-bg:#FDF3DC;
-  --amber-bd:#E0B96A;
-  --red:     #B91C1C;
-  --red-bg:  #FEE8E8;
-  --red-bd:  #F4A0A0;
-  --teal:    #0D7077;
-  --teal-bg: #E0F4F5;
-  --teal-bd: #7FD0D6;
-  --mono:    'IBM Plex Mono', monospace;
-  --sans:    'IBM Plex Sans', sans-serif;
+  --bg:#F5F7FA; --s1:#FFFFFF; --s2:#EEF1F6; --s3:#E3E8F0;
+  --border:#C8D0DC; --border2:#A8B4C4;
+  --text:#111827; --muted:#4B5563; --dim:#9CA3AF;
+  --navy:#1D3557; --blue:#1A6FB5; --blue-bg:#EAF2FB; --blue-bd:#A8CCEA;
+  --green:#1A7A3F; --green-bg:#E6F5EC; --green-bd:#8FD0AA;
+  --amber:#92600A; --amber-bg:#FDF3DC; --amber-bd:#E0B96A;
+  --red:#B91C1C; --red-bg:#FEE8E8; --red-bd:#F4A0A0;
+  --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{height:100%;}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px;height:100%;overflow:hidden;margin:0 auto;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px;margin:0 auto;}
 
-.statusbar{height:26px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-family:var(--mono);font-size:10px;color:#C8D8EC;letter-spacing:0.3px;}
-.sb-left{display:flex;gap:16px;align-items:center;}
-.sb-right{display:flex;gap:16px;align-items:center;}
+/* STATUS BAR */
+.sb{height:26px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-family:var(--mono);font-size:10px;color:#C8D8EC;letter-spacing:.3px;flex-shrink:0;}
 .sb-sep{width:1px;height:12px;background:#3D5A7A;}
-.sb-green{color:#6EE7A0;}
-.sb-amber{color:#FCD34D;}
 
-.header{height:46px;background:var(--s1);border-bottom:3px solid var(--navy);display:flex;align-items:center;padding:0 18px;gap:14px;}
+/* HEADER */
+.hd{height:46px;background:var(--s1);border-bottom:3px solid var(--navy);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0;}
 .efb-logo{display:flex;align-items:center;gap:8px;padding-right:14px;border-right:1px solid var(--border);}
 .efb-badge{background:var(--navy);color:#fff;font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 7px;border-radius:2px;letter-spacing:1.5px;}
-.efb-name{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--navy);letter-spacing:0.3px;}
+.efb-name{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--navy);}
 .efb-name span{color:var(--blue);}
 .htabs{display:flex;gap:1px;flex:1;}
-.htab{font-size:11px;font-family:var(--mono);font-weight:500;letter-spacing:0.4px;padding:6px 14px;border-radius:3px 3px 0 0;cursor:pointer;color:var(--muted);border:1px solid transparent;border-bottom:none;transition:all .12s;}
+.htab{font-size:11px;font-family:var(--mono);font-weight:500;letter-spacing:.4px;padding:6px 14px;border-radius:3px 3px 0 0;cursor:pointer;color:var(--muted);border:1px solid transparent;border-bottom:none;transition:all .12s;}
 .htab:hover{color:var(--navy);background:var(--s2);}
 .htab.active{background:var(--bg);color:var(--navy);font-weight:600;border-color:var(--border);border-bottom-color:var(--bg);margin-bottom:-3px;z-index:2;position:relative;}
-.header-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
-.priv-badge{font-family:var(--mono);font-size:9px;letter-spacing:0.6px;background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green);padding:3px 8px;border-radius:2px;font-weight:500;}
+.hd-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.priv{font-family:var(--mono);font-size:9px;letter-spacing:.6px;background:var(--green-bg);border:1px solid var(--green-bd);color:var(--green);padding:3px 8px;border-radius:2px;font-weight:500;}
 .utc{font-family:var(--mono);font-size:11px;color:var(--navy);font-weight:600;}
-.lang-btn{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1px;padding:3px 10px;border-radius:2px;cursor:pointer;background:var(--s2);border:1px solid var(--border2);color:var(--navy);transition:all .15s;}
-.lang-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.lang-btn{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:1px;padding:3px 10px;border-radius:2px;cursor:pointer;background:var(--s2);border:1px solid var(--border2);color:var(--navy);}
+.lang-btn:hover{background:var(--navy);color:#fff;}
 
-.layout{display:flex;height:calc(100% - 26px - 46px);}
-.sidebar{width:196px;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
-.main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;background:var(--bg);display:flex;flex-direction:column;}
-.section{display:none;}
-.section.active{display:flex;flex:1;flex-direction:column;}
-#dashboard .g2{flex:1;min-height:0;align-items:stretch;}
-#dashboard .g2 .panel{display:flex;flex-direction:column;}
-.sitem{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:1px 5px;border-radius:3px;font-size:11px;font-family:var(--mono);color:var(--muted);cursor:pointer;border:1px solid transparent;transition:all .1s;}
+/* LAYOUT */
+.layout{display:flex;}
+.sidebar{width:196px;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:calc(100vh - 72px);}
+.sid-lbl{padding:10px 10px 4px;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:1.2px;font-weight:600;}
+.sitem{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:1px 5px;border-radius:3px;font-size:11px;font-family:var(--mono);color:var(--muted);cursor:pointer;border:1px solid transparent;}
 .sitem:hover{background:var(--s2);color:var(--navy);}
 .sitem.active{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd);font-weight:600;}
 .sitem svg{width:13px;height:13px;flex-shrink:0;stroke-width:2;}
 .sbadge{margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:600;background:var(--amber-bg);color:var(--amber);padding:1px 5px;border-radius:2px;border:1px solid var(--amber-bd);}
 .sid-foot{margin-top:auto;padding:10px;border-top:1px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--dim);line-height:1.8;}
-.sid-label{padding:10px 10px 4px;font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:1.2px;font-weight:600;}
-.sid-foot{margin-top:auto;padding:10px;border-top:1px solid var(--border);font-family:var(--mono);font-size:9px;color:var(--dim);line-height:1.8;}
 .sid-foot strong{color:var(--muted);}
 
-/* ── FLIGHT BANNER ── */
-.flight-banner{background:var(--navy);border-radius:4px;padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
-.fb-route{font-family:var(--mono);font-size:18px;font-weight:600;color:#fff;letter-spacing:1px;}
-.fb-sep{color:#3D5A7A;margin:0 10px;font-size:18px;}
-.fb-meta{font-family:var(--mono);font-size:10px;color:#8BA8C4;margin-top:3px;letter-spacing:0.3px;}
-.fb-right{text-align:right;}
-.fb-score-num{font-family:var(--mono);font-size:32px;font-weight:300;color:#fff;line-height:1;}
+.main{flex:1;padding:16px;background:var(--bg);}
+.section{display:none;}
+.section.active{display:block;}
+
+/* FLIGHT BANNER */
+.fbanner{background:var(--navy);border-radius:4px;padding:14px 20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.fb-route{font-family:var(--mono);font-size:20px;font-weight:600;color:#fff;letter-spacing:1px;}
+.fb-arrow{color:#3D5A7A;margin:0 10px;}
+.fb-meta{font-family:var(--mono);font-size:10px;color:#8BA8C4;margin-top:3px;}
+.fb-cols{display:flex;align-items:center;gap:28px;}
+.fb-col{text-align:center;}
+.fb-col-lbl{font-family:var(--mono);font-size:9px;color:#8BA8C4;letter-spacing:1px;margin-bottom:3px;}
+.fb-col-val{font-family:var(--mono);font-size:17px;font-weight:600;color:#fff;}
+.fb-div{width:1px;height:34px;background:#3D5A7A;}
+.fb-score{text-align:right;}
+.fb-score-num{font-family:var(--mono);font-size:36px;font-weight:300;color:#fff;line-height:1;}
 .fb-score-lbl{font-family:var(--mono);font-size:9px;color:#8BA8C4;letter-spacing:1px;margin-top:2px;}
 
-/* ── STAT GRID ── */
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
-.stat{background:var(--s1);border:1px solid var(--border);border-radius:4px;padding:12px 14px;border-top:3px solid var(--border);}
-.slbl{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:0.6px;margin-bottom:8px;font-weight:600;}
-.sval{font-family:var(--mono);font-size:22px;font-weight:300;letter-spacing:-0.5px;line-height:1;}
-.ssub2{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:6px;}
+/* STAT CARDS */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.stat{background:var(--s1);border:1px solid var(--border);border-top:3px solid var(--border);border-radius:4px;padding:12px 14px;}
+.s-lbl{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.6px;margin-bottom:7px;font-weight:600;}
+.s-val{font-family:var(--mono);font-size:22px;font-weight:300;letter-spacing:-.5px;line-height:1;}
+.s-sub{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:6px;}
 
-/* ── TWO-COL ── */
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
-
+/* TWO PANELS */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
 .panel{background:var(--s1);border:1px solid var(--border);border-radius:4px;padding:14px;}
-.panel-t{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--dim);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-weight:600;}
+.panel-t{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--dim);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-weight:600;}
+.panel-div{border-top:1px solid var(--border);margin:12px 0;}
 
-/* ── SCORE RING (bigger) ── */
-.ring-wrap{display:flex;align-items:center;gap:20px;}
-.ring-svg-w{position:relative;width:108px;height:108px;flex-shrink:0;}
-.ring-svg-w svg{width:108px;height:108px;transform:rotate(-90deg);}
+/* SCORE RING */
+.ring-wrap{display:flex;align-items:center;gap:18px;margin-bottom:12px;}
+.ring-w{position:relative;width:100px;height:100px;flex-shrink:0;}
+.ring-w svg{width:100px;height:100px;transform:rotate(-90deg);}
 .ring-ctr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
-.ring-num{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--navy);line-height:1;}
-.ring-den{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:1px;}
-.score-rows{flex:1;}
-.srow{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ring-num{font-family:var(--mono);font-size:28px;font-weight:600;color:var(--navy);line-height:1;}
+.ring-den{font-family:var(--mono);font-size:9px;color:var(--dim);}
+.srows{flex:1;}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
 .srow:last-child{margin-bottom:0;}
 .srow-lbl{font-family:var(--mono);font-size:9px;color:var(--muted);width:100px;flex-shrink:0;}
-.srow-bg{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden;}
+.srow-bg{flex:1;height:5px;background:var(--s3);border-radius:3px;overflow:hidden;}
 .srow-fill{height:100%;border-radius:3px;}
-.srow-val{font-family:var(--mono);font-size:10px;font-weight:700;min-width:24px;text-align:right;}
+.srow-val{font-family:var(--mono);font-size:10px;font-weight:700;min-width:22px;text-align:right;}
 
-/* ── ALERTS ── */
-.alert{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:3px;margin-bottom:7px;border-left:3px solid;}
+/* TREND BARS */
+.bbar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.bbar-row:last-child{margin-bottom:0;}
+.bbar-lbl{font-family:var(--mono);font-size:9px;color:var(--muted);width:60px;flex-shrink:0;}
+.bbar-bg{flex:1;height:6px;background:var(--s3);border-radius:4px;overflow:hidden;border:1px solid var(--border);}
+.bbar-fill{height:100%;border-radius:3px;}
+.bbar-val{font-family:var(--mono);font-size:10px;font-weight:700;min-width:22px;text-align:right;}
+
+/* ALERTS */
+.alert{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:3px;margin-bottom:8px;border-left:3px solid;}
 .alert:last-child{margin-bottom:0;}
 .adot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px;}
-.atext{font-size:11px;line-height:1.5;font-family:var(--mono);font-weight:600;}
+.atxt{font-size:11px;line-height:1.45;font-family:var(--mono);font-weight:600;}
 .ameta{font-size:9px;color:var(--muted);margin-top:2px;font-family:var(--mono);}
 
-/* ── OTHER REUSED ── */
+/* INSIGHT */
+.insight{background:var(--blue-bg);border:1px solid var(--blue-bd);border-left:3px solid var(--blue);border-radius:3px;padding:10px;margin-bottom:8px;}
+.insight:last-child{margin-bottom:0;}
+.ins-tag{font-family:var(--mono);font-size:9px;color:var(--blue);letter-spacing:.8px;margin-bottom:4px;font-weight:700;}
+.ins-txt{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.75;}
+.ins-txt span{color:var(--amber);font-weight:700;}
+
+/* OTHER SECTIONS */
 .shead{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
 .stitle{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--navy);}
 .ssub{font-size:11px;color:var(--muted);margin-top:3px;font-family:var(--mono);}
-.btnsm{font-family:var(--mono);font-size:10px;letter-spacing:0.4px;background:var(--s1);border:1px solid var(--border2);color:var(--muted);padding:5px 12px;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:500;}
-.btnsm:hover{color:var(--navy);border-color:var(--navy);}
-
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
 .brow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);}
 .brow:last-child{border-bottom:none;}
 .bicon{width:30px;height:30px;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
@@ -137,18 +131,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px
 .bname{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text);}
 .bdet{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px;}
 .bbadge{font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:2px;border:1px solid;white-space:nowrap;}
-
-.bbar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-.bbar-lbl{font-family:var(--mono);font-size:10px;color:var(--muted);width:72px;flex-shrink:0;font-weight:500;}
-.bbar-bg{flex:1;height:7px;background:var(--s3);border-radius:4px;overflow:hidden;border:1px solid var(--border);}
-.bbar-fill{height:100%;border-radius:3px;}
-.bbar-val{font-family:var(--mono);font-size:10px;font-weight:700;min-width:24px;text-align:right;}
-
-.sparkwrap{display:flex;align-items:flex-end;gap:2px;height:50px;}
-.spk{border-radius:1px 1px 0 0;flex:1;min-width:5px;}
-.spk-labels{display:flex;gap:2px;margin-top:4px;}
-.spk-lbl{flex:1;font-family:var(--mono);font-size:8px;color:var(--dim);text-align:center;}
-
 .ptl{padding-left:14px;}
 .pitem{position:relative;padding:7px 0 7px 14px;border-left:2px solid var(--border);}
 .pitem.hi{border-left-color:var(--navy);}
@@ -158,87 +140,73 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px
 .ptime{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px;}
 .pbar-bg{margin-top:5px;height:5px;background:var(--s3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
 .pbar-fill{height:100%;border-radius:2px;}
-
-.insight{background:var(--blue-bg);border:1px solid var(--blue-bd);border-left:3px solid var(--blue);border-radius:3px;padding:10px;margin-bottom:8px;}
-.insight-tag{font-family:var(--mono);font-size:9px;color:var(--blue);letter-spacing:0.8px;margin-bottom:5px;font-weight:700;}
-.insight-txt{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.8;}
-.insight-txt span{color:var(--amber);font-weight:700;}
-
 .rq{margin-bottom:12px;}
-.rq label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--navy);display:block;margin-bottom:5px;letter-spacing:0.3px;}
+.rq label{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--navy);display:block;margin-bottom:5px;}
 .rq textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:3px;padding:8px 10px;font-size:11px;font-family:var(--mono);color:var(--text);resize:none;}
-.rq textarea:focus{outline:none;border-color:var(--navy);}
-
 .hrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);}
 .hrow:last-child{border-bottom:none;}
 .hdate{font-family:var(--mono);font-size:10px;color:var(--dim);width:52px;font-weight:600;}
 .hroute{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text);}
 .hinfo{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:2px;}
 .hscore{font-family:var(--mono);font-size:11px;font-weight:700;margin-left:auto;}
-
-.section{display:none;}
-.section.active{display:flex;flex-direction:column;flex:1;min-height:0;}
-#dashboard .g2{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;min-height:0;}
-#dashboard .g2 .panel{display:flex;flex-direction:column;min-height:0;}
+.sparkwrap{display:flex;align-items:flex-end;gap:2px;height:44px;}
+.spk{border-radius:1px 1px 0 0;flex:1;}
+.spk-labels{display:flex;gap:2px;margin-top:3px;}
+.spk-lbl{flex:1;font-family:var(--mono);font-size:8px;color:var(--dim);text-align:center;}
 </style>
 </head>
 <body>
 
 <!-- STATUS BAR -->
-<div class="statusbar">
-  <div class="sb-left">
-    <span class="sb-green">● <span data-tr="EFB TİP B — SINIF 1 TAŞINABILIR" data-en="EFB TYPE B — CLASS 1 PORTABLE">EFB TİP B — SINIF 1 TAŞINABILIR</span></span>
-    <div class="sb-sep"></div>
-    <span>ICAO DOC 10020</span>
-    <div class="sb-sep"></div>
-    <span>FAA AC 120-76E / EASA AMC 20-25</span>
+<div class="sb">
+  <div style="display:flex;gap:16px;align-items:center;">
+    <span style="color:#6EE7A0">● <span data-tr="EFB TİP B — SINIF 1 TAŞINABILIR" data-en="EFB TYPE B — CLASS 1 PORTABLE">EFB TİP B — SINIF 1 TAŞINABILIR</span></span>
+    <div class="sb-sep"></div><span>ICAO DOC 10020</span>
+    <div class="sb-sep"></div><span>FAA AC 120-76E / EASA AMC 20-25</span>
   </div>
-  <div class="sb-right">
+  <div style="display:flex;gap:16px;align-items:center;">
     <span><span data-tr="PİLOT: KPT. M. CANTEKİN" data-en="PILOT: CAP. M. CANTEKİN">PİLOT: KPT. M. CANTEKİN</span></span>
+    <div class="sb-sep"></div><span>LTBA/IST</span>
     <div class="sb-sep"></div>
-    <span>LTBA/IST</span>
-    <div class="sb-sep"></div>
-    <span class="sb-amber">◆ <span data-tr="UÇUŞ SONU MODU" data-en="POST-FLIGHT MODE">UÇUŞ SONU MODU</span></span>
+    <span style="color:#FCD34D">◆ <span data-tr="UÇUŞ SONU MODU" data-en="POST-FLIGHT MODE">UÇUŞ SONU MODU</span></span>
   </div>
 </div>
 
 <!-- HEADER -->
-<div class="header">
+<div class="hd">
   <div class="efb-logo">
     <div class="efb-badge">EFB</div>
     <div class="efb-name">Pilot<span>Reflect</span></div>
   </div>
   <div class="htabs">
-    <div class="htab active" onclick="htab('dashboard',this)" data-tr="UÇUŞ KAYDI" data-en="FLIGHT LOG">UÇUŞ KAYDI</div>
-    <div class="htab" onclick="htab('biometrics',this)" data-tr="BİYOMETRİK" data-en="BIOMETRICS">BİYOMETRİK</div>
-    <div class="htab" onclick="htab('phases',this)" data-tr="FAZ ANALİZİ" data-en="PHASE ANALYSIS">FAZ ANALİZİ</div>
-    <div class="htab" onclick="htab('reflect',this)" data-tr="DEĞERLENDİRME" data-en="DEBRIEFING">DEĞERLENDİRME</div>
-    <div class="htab" onclick="htab('history',this)" data-tr="GEÇMİŞ" data-en="HISTORY">GEÇMİŞ</div>
+    <div class="htab active" onclick="go('dash',this)" data-tr="UÇUŞ KAYDI" data-en="FLIGHT LOG">UÇUŞ KAYDI</div>
+    <div class="htab" onclick="go('bio',this)" data-tr="BİYOMETRİK" data-en="BIOMETRICS">BİYOMETRİK</div>
+    <div class="htab" onclick="go('phase',this)" data-tr="FAZ ANALİZİ" data-en="PHASE ANALYSIS">FAZ ANALİZİ</div>
+    <div class="htab" onclick="go('reflect',this)" data-tr="DEĞERLENDİRME" data-en="DEBRIEFING">DEĞERLENDİRME</div>
+    <div class="htab" onclick="go('hist',this)" data-tr="GEÇMİŞ" data-en="HISTORY">GEÇMİŞ</div>
   </div>
-  <div class="header-right">
-    <div class="priv-badge">● <span data-tr="ÖZEL · YALNIZCA YEREL" data-en="PRIVATE · LOCAL ONLY">ÖZEL · YALNIZCA YEREL</span></div>
-    <div class="utc" id="clk">02 NİS 2026 · 13:24:00Z</div>
+  <div class="hd-right">
+    <div class="priv">● <span data-tr="ÖZEL · YALNIZCA YEREL" data-en="PRIVATE · LOCAL ONLY">ÖZEL · YALNIZCA YEREL</span></div>
+    <div class="utc" id="clk"></div>
     <button class="lang-btn" onclick="toggleLang(this)">EN</button>
   </div>
 </div>
 
 <!-- LAYOUT -->
 <div class="layout">
-
-  <!-- SIDEBAR -->
   <div class="sidebar">
-    <div class="sid-label" data-tr="NAVİGASYON" data-en="NAVIGATION">NAVİGASYON</div>
-    <div class="sitem active" onclick="nav('dashboard',this)">
+    <div class="sid-lbl" data-tr="NAVİGASYON" data-en="NAVIGATION">NAVİGASYON</div>
+    <div class="sitem active" onclick="nav('dash',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       <span data-tr="UÇUŞ ÖZETİ" data-en="FLIGHT SUMMARY">UÇUŞ ÖZETİ</span>
     </div>
-    <div class="sid-label" data-tr="ANALİZ" data-en="ANALYTICS">ANALİZ</div>
-    <div class="sitem" onclick="nav('biometrics',this)">
+    <div class="sid-lbl" data-tr="ANALİZ" data-en="ANALYTICS">ANALİZ</div>
+    <div class="sitem" onclick="nav('bio',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       <span data-tr="BİYOMETRİK" data-en="BIOMETRICS">BİYOMETRİK</span>
       <span class="sbadge" data-tr="UYARI" data-en="WARN">UYARI</span>
     </div>
-    <div class="sitem" onclick="nav('phases',this)">
+    <div class="sitem" onclick="nav('phase',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       <span data-tr="FAZ ANALİZİ" data-en="PHASE ANALYSIS">FAZ ANALİZİ</span>
     </div>
@@ -246,8 +214,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4z"/></svg>
       <span data-tr="DEĞERLENDİRME" data-en="DEBRIEFING">DEĞERLENDİRME</span>
     </div>
-    <div class="sid-label" data-tr="KAYITLAR" data-en="RECORDS">KAYITLAR</div>
-    <div class="sitem" onclick="nav('history',this)">
+    <div class="sid-lbl" data-tr="KAYITLAR" data-en="RECORDS">KAYITLAR</div>
+    <div class="sitem" onclick="nav('hist',this)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span data-tr="UÇUŞ GEÇMİŞİ" data-en="FLIGHT HISTORY">UÇUŞ GEÇMİŞİ</span>
     </div>
@@ -257,86 +225,85 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px
     </div>
   </div>
 
-  <!-- MAIN -->
   <div class="main">
 
-    <!-- ═══════════════════════════════════ DASHBOARD ═══════════════════════════════════ -->
-    <div id="dashboard" class="section active">
+    <!-- ══ DASHBOARD ══ -->
+    <div id="dash" class="section active">
 
-      <!-- Uçuş Başlık Bandı -->
-      <div class="flight-banner">
+      <!-- Flight Banner -->
+      <div class="fbanner">
         <div>
-          <div style="display:flex;align-items:center;gap:6px;">
+          <div style="display:flex;align-items:center;">
             <span class="fb-route">LTBA/IST</span>
-            <span class="fb-sep">→</span>
+            <span class="fb-arrow" style="font-size:20px;margin:0 12px;">→</span>
             <span class="fb-route">LTBJ/ESB</span>
           </div>
-          <div class="fb-meta">02 NİS 2026 · B737-800 · TC-JFD · FL220 · 01:47 <span data-tr="BLOK SÜRESİ" data-en="BLOCK TIME">BLOK SÜRESİ</span></div>
+          <div class="fb-meta">02 NİS 2026 · B737-800 · TC-JFD · FL220 · <span data-tr="01:47 BLOK SÜRESİ" data-en="01:47 BLOCK TIME">01:47 BLOK SÜRESİ</span></div>
         </div>
-        <div style="display:flex;align-items:center;gap:32px;">
-          <div style="text-align:center;">
-            <div style="font-family:var(--mono);font-size:10px;color:#8BA8C4;letter-spacing:1px;margin-bottom:4px;" data-tr="KALKIŞ" data-en="OFF BLOCK">KALKIŞ</div>
-            <div style="font-family:var(--mono);font-size:16px;font-weight:600;color:#fff;">12:44Z</div>
+        <div class="fb-cols">
+          <div class="fb-col">
+            <div class="fb-col-lbl" data-tr="KALKIŞ" data-en="OFF BLOCK">KALKIŞ</div>
+            <div class="fb-col-val">12:44Z</div>
           </div>
-          <div style="width:1px;height:32px;background:#3D5A7A;"></div>
-          <div style="text-align:center;">
-            <div style="font-family:var(--mono);font-size:10px;color:#8BA8C4;letter-spacing:1px;margin-bottom:4px;" data-tr="İNİŞ" data-en="ON BLOCK">İNİŞ</div>
-            <div style="font-family:var(--mono);font-size:16px;font-weight:600;color:#fff;">14:31Z</div>
+          <div class="fb-div"></div>
+          <div class="fb-col">
+            <div class="fb-col-lbl" data-tr="İNİŞ" data-en="ON BLOCK">İNİŞ</div>
+            <div class="fb-col-val">14:31Z</div>
           </div>
-          <div style="width:1px;height:32px;background:#3D5A7A;"></div>
-          <div class="fb-right">
+          <div class="fb-div"></div>
+          <div class="fb-score">
             <div class="fb-score-num">82</div>
             <div class="fb-score-lbl" data-tr="EMNİYET SKORU" data-en="SAFETY SCORE">EMNİYET SKORU</div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Stat Kartı -->
+      <!-- 4 Stats -->
       <div class="g4">
         <div class="stat" style="border-top-color:var(--blue)">
-          <div class="slbl" data-tr="BLOK SÜRESİ" data-en="BLOCK TIME">BLOK SÜRESİ</div>
-          <div class="sval" style="color:var(--navy)">01:47</div>
-          <div class="ssub2" data-tr="KALKIŞ 12:44Z · İNİŞ 14:31Z" data-en="OFF 12:44Z · ON 14:31Z">KALKIŞ 12:44Z · İNİŞ 14:31Z</div>
+          <div class="s-lbl" data-tr="BLOK SÜRESİ" data-en="BLOCK TIME">BLOK SÜRESİ</div>
+          <div class="s-val" style="color:var(--navy)">01:47</div>
+          <div class="s-sub" data-tr="KALKIŞ 12:44Z · İNİŞ 14:31Z" data-en="OFF 12:44Z · ON 14:31Z">KALKIŞ 12:44Z · İNİŞ 14:31Z</div>
         </div>
         <div class="stat" style="border-top-color:var(--green)">
-          <div class="slbl" data-tr="MAKSİMUM İRTİFA" data-en="MAX ALTITUDE">MAKSİMUM İRTİFA</div>
-          <div class="sval" style="color:var(--green)">FL220</div>
-          <div class="ssub2">22,000 FT MSL</div>
+          <div class="s-lbl" data-tr="MAKSİMUM İRTİFA" data-en="MAX ALTITUDE">MAKSİMUM İRTİFA</div>
+          <div class="s-val" style="color:var(--green)">FL220</div>
+          <div class="s-sub">22,000 FT MSL</div>
         </div>
         <div class="stat" style="border-top-color:var(--green)">
-          <div class="slbl" data-tr="ORT. SpO₂" data-en="AVG SpO₂">ORT. SpO₂</div>
-          <div class="sval" style="color:var(--green)">95%</div>
-          <div class="ssub2" data-tr="MİN %91 · MAX %98" data-en="MIN 91% · MAX 98%">MİN %91 · MAX %98</div>
+          <div class="s-lbl" data-tr="ORT. SpO₂" data-en="AVG SpO₂">ORT. SpO₂</div>
+          <div class="s-val" style="color:var(--green)">95%</div>
+          <div class="s-sub" data-tr="MİN %91 · MAX %98" data-en="MIN 91% · MAX 98%">MİN %91 · MAX %98</div>
         </div>
         <div class="stat" style="border-top-color:var(--amber)">
-          <div class="slbl" data-tr="ORTALAMA HRV" data-en="MEAN HRV">ORTALAMA HRV</div>
-          <div class="sval" style="color:var(--amber)">42 <span style="font-size:12px;color:var(--dim)">ms</span></div>
-          <div class="ssub2" data-tr="BAZ DEĞERİNİN %8 ALTINDA" data-en="−8% BELOW BASELINE">BAZ DEĞERİNİN %8 ALTINDA</div>
+          <div class="s-lbl" data-tr="ORTALAMA HRV" data-en="MEAN HRV">ORTALAMA HRV</div>
+          <div class="s-val" style="color:var(--amber)">42 <span style="font-size:12px;color:var(--dim)">ms</span></div>
+          <div class="s-sub" data-tr="BAZ DEĞERİNİN %8 ALTINDA" data-en="−8% BELOW BASELINE">BAZ DEĞERİNİN %8 ALTINDA</div>
         </div>
       </div>
 
-      <!-- Alt İki Sütun -->
+      <!-- Two Panels -->
       <div class="g2">
 
-        <!-- Kişisel Emniyet Skoru -->
+        <!-- LEFT: Score + Trend -->
         <div class="panel">
           <div class="panel-t">
             <span data-tr="KİŞİSEL EMNİYET SKORU" data-en="PERSONAL SAFETY SCORE">KİŞİSEL EMNİYET SKORU</span>
-            <span style="font-size:9px;color:var(--dim);" data-tr="PAYLAŞILMAZ" data-en="NOT SHARED">PAYLAŞILMAZ</span>
+            <span style="color:var(--dim)" data-tr="PAYLAŞILMAZ" data-en="NOT SHARED">PAYLAŞILMAZ</span>
           </div>
           <div class="ring-wrap">
-            <div class="ring-svg-w">
-              <svg viewBox="0 0 108 108">
-                <circle cx="54" cy="54" r="44" fill="none" stroke="#E3E8F0" stroke-width="8"/>
-                <circle cx="54" cy="54" r="44" fill="none" stroke="#1A6FB5" stroke-width="8"
-                  stroke-dasharray="276.5" stroke-dashoffset="49.8" stroke-linecap="butt"/>
+            <div class="ring-w">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#E3E8F0" stroke-width="8"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#1A6FB5" stroke-width="8"
+                  stroke-dasharray="251.3" stroke-dashoffset="45.2" stroke-linecap="butt"/>
               </svg>
               <div class="ring-ctr">
                 <div class="ring-num">82</div>
                 <div class="ring-den">/100</div>
               </div>
             </div>
-            <div class="score-rows">
+            <div class="srows">
               <div class="srow"><span class="srow-lbl" data-tr="SpO₂ YÖNETİMİ" data-en="SpO₂ MGMT">SpO₂ YÖNETİMİ</span><div class="srow-bg"><div class="srow-fill" style="width:91%;background:#1A7A3F"></div></div><span class="srow-val" style="color:#1A7A3F">91</span></div>
               <div class="srow"><span class="srow-lbl" data-tr="STRES ENDEKSİ" data-en="STRESS INDEX">STRES ENDEKSİ</span><div class="srow-bg"><div class="srow-fill" style="width:74%;background:#1A6FB5"></div></div><span class="srow-val" style="color:#1A6FB5">74</span></div>
               <div class="srow"><span class="srow-lbl" data-tr="YORGUNLUK SEV." data-en="FATIGUE LVL">YORGUNLUK SEV.</span><div class="srow-bg"><div class="srow-fill" style="width:80%;background:#1A7A3F"></div></div><span class="srow-val" style="color:#1A7A3F">80</span></div>
@@ -344,184 +311,149 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px
               <div class="srow"><span class="srow-lbl" data-tr="SOP UYUMU" data-en="SOP ADHERENCE">SOP UYUMU</span><div class="srow-bg"><div class="srow-fill" style="width:88%;background:#1A7A3F"></div></div><span class="srow-val" style="color:#1A7A3F">88</span></div>
             </div>
           </div>
+
+          <div class="panel-div"></div>
+          <div class="panel-t" style="border:none;padding:0;margin:0 0 10px;" data-tr="AYLIK SKOR TRENDİ" data-en="MONTHLY SCORE TREND">AYLIK SKOR TRENDİ</div>
+          <div class="bbar-row"><span class="bbar-lbl">KAS</span><div class="bbar-bg"><div class="bbar-fill" style="width:68%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">68</span></div>
+          <div class="bbar-row"><span class="bbar-lbl">ARA</span><div class="bbar-bg"><div class="bbar-fill" style="width:72%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">72</span></div>
+          <div class="bbar-row"><span class="bbar-lbl">OCA</span><div class="bbar-bg"><div class="bbar-fill" style="width:75%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">75</span></div>
+          <div class="bbar-row"><span class="bbar-lbl">ŞUB</span><div class="bbar-bg"><div class="bbar-fill" style="width:79%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">79</span></div>
+          <div class="bbar-row"><span class="bbar-lbl">MAR</span><div class="bbar-bg"><div class="bbar-fill" style="width:80%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">80</span></div>
+          <div class="bbar-row"><span class="bbar-lbl" style="color:var(--navy);font-weight:700">NİS</span><div class="bbar-bg"><div class="bbar-fill" style="width:82%;background:#1D3557"></div></div><span class="bbar-val" style="color:#1D3557">82</span></div>
         </div>
 
-        <!-- Biyometrik Olay Kaydı -->
+        <!-- RIGHT: Alerts + AI -->
         <div class="panel">
           <div class="panel-t"><span data-tr="BİYOMETRİK OLAY KAYDI" data-en="BIOMETRIC EVENTS LOG">BİYOMETRİK OLAY KAYDI</span></div>
+
           <div class="alert" style="background:var(--amber-bg);border-left-color:var(--amber)">
-            <div class="adot" style="background:var(--amber);margin-top:5px;"></div>
+            <div class="adot" style="background:var(--amber);margin-top:5px"></div>
             <div>
-              <div class="atext" style="color:var(--amber)" data-tr="SpO₂ %91'E DÜŞTÜ — İNİŞ ÖNCESİ" data-en="SpO₂ DROP TO 91% — PRE-LANDING">SpO₂ %91'E DÜŞTÜ — İNİŞ ÖNCESİ</div>
+              <div class="atxt" style="color:var(--amber)" data-tr="SpO₂ %91'E DÜŞTÜ — İNİŞ ÖNCESİ" data-en="SpO₂ DROP TO 91% — PRE-LANDING">SpO₂ %91'E DÜŞTÜ — İNİŞ ÖNCESİ</div>
               <div class="ameta" data-tr="14:32Z · ALÇALMA · NEFES EGZERSİZİ ÖNERİLDİ" data-en="14:32Z · DESCENT · BREATHING EXERCISE SUGGESTED">14:32Z · ALÇALMA · NEFES EGZERSİZİ ÖNERİLDİ</div>
             </div>
           </div>
           <div class="alert" style="background:var(--amber-bg);border-left-color:var(--amber)">
-            <div class="adot" style="background:var(--amber);margin-top:5px;"></div>
+            <div class="adot" style="background:var(--amber);margin-top:5px"></div>
             <div>
-              <div class="atext" style="color:var(--amber)" data-tr="KALBİN 108+ ATM/DAK — 3+ DAKİKA" data-en="HR SPIKE 108+ BPM FOR 3+ MIN">KALBİN 108+ ATM/DAK — 3+ DAKİKA</div>
+              <div class="atxt" style="color:var(--amber)" data-tr="KALBİN 108+ ATM/DAK — 3+ DAKİKA" data-en="HR SPIKE 108+ BPM FOR 3+ MIN">KALBİN 108+ ATM/DAK — 3+ DAKİKA</div>
               <div class="ameta" data-tr="14:18Z · YAKLAŞMA · YÜKSEK İŞ YÜKÜ TESPİT EDİLDİ" data-en="14:18Z · APPROACH · HIGH WORKLOAD DETECTED">14:18Z · YAKLAŞMA · YÜKSEK İŞ YÜKÜ TESPİT EDİLDİ</div>
             </div>
           </div>
           <div class="alert" style="background:var(--green-bg);border-left-color:var(--green)">
-            <div class="adot" style="background:var(--green);margin-top:5px;"></div>
+            <div class="adot" style="background:var(--green);margin-top:5px"></div>
             <div>
-              <div class="atext" style="color:var(--green)" data-tr="SpO₂ %95–98 STABİL — SEYAHAT BOYUNCA" data-en="SpO₂ STABLE 95–98% THROUGHOUT CRUISE">SpO₂ %95–98 STABİL — SEYAHAT BOYUNCA</div>
+              <div class="atxt" style="color:var(--green)" data-tr="SpO₂ %95–98 STABİL — SEYAHAT BOYUNCA" data-en="SpO₂ STABLE 95–98% THROUGHOUT CRUISE">SpO₂ %95–98 STABİL — SEYAHAT BOYUNCA</div>
               <div class="ameta" data-tr="12:45–14:10Z · SEYAHAT FAZI · NORMAL" data-en="12:45–14:10Z · CRUISE PHASE · NOMINAL">12:45–14:10Z · SEYAHAT FAZI · NORMAL</div>
             </div>
           </div>
           <div class="alert" style="background:var(--blue-bg);border-left-color:var(--blue)">
-            <div class="adot" style="background:var(--blue);margin-top:5px;"></div>
+            <div class="adot" style="background:var(--blue);margin-top:5px"></div>
             <div>
-              <div class="atext" style="color:var(--blue)" data-tr="HRV 42ms — BAZ DEĞERİNİN %8 ALTINDA" data-en="HRV 42ms — 8% BELOW PERSONAL BASELINE">HRV 42ms — BAZ DEĞERİNİN %8 ALTINDA</div>
+              <div class="atxt" style="color:var(--blue)" data-tr="HRV 42ms — BAZ DEĞERİNİN %8 ALTINDA" data-en="HRV 42ms — 8% BELOW PERSONAL BASELINE">HRV 42ms — BAZ DEĞERİNİN %8 ALTINDA</div>
               <div class="ameta" data-tr="UÇUŞ ÖNCESİ KONTROL · TRENDİ TAKİP ET" data-en="PRE-FLIGHT CHECK · MONITOR TREND">UÇUŞ ÖNCESİ KONTROL · TRENDİ TAKİP ET</div>
             </div>
           </div>
+
+
         </div>
+
       </div>
     </div>
 
-    <!-- ═══════════════════════════════════ BİYOMETRİK ═══════════════════════════════════ -->
-    <div id="biometrics" class="section">
-      <div class="shead">
-        <div>
-          <div class="stitle" data-tr="BİYOMETRİK GÖRSELLEŞTİRME" data-en="BIOMETRIC VISUALIZATION">BİYOMETRİK GÖRSELLEŞTİRME</div>
-          <div class="ssub" data-tr="UÇUŞ FİZYOLOJİK PARAMETRE ANALİZİ · 02 NİS 2026" data-en="FLIGHT PHYSIOLOGICAL PARAMETER ANALYSIS · 02 APR 2026">UÇUŞ FİZYOLOJİK PARAMETRE ANALİZİ · 02 NİS 2026</div>
-        </div>
-      </div>
-      <div class="g3" style="margin-bottom:10px;">
-        <div class="stat" style="border-top:3px solid var(--green)">
-          <div class="slbl" data-tr="ORT. KALP ATIŞI" data-en="AVG HEART RATE">ORT. KALP ATIŞI</div>
-          <div class="sval" style="color:var(--green)">78 <span style="font-size:13px;color:var(--dim)">ATM/DAK</span></div>
-          <div class="ssub2" data-tr="MAK. 112 ATM/DAK (YAKLAŞMA)" data-en="MAX 112 BPM (APPROACH)">MAK. 112 ATM/DAK (YAKLAŞMA)</div>
-        </div>
-        <div class="stat" style="border-top:3px solid var(--blue)">
-          <div class="slbl" data-tr="ORT. SpO₂" data-en="AVG SpO₂">ORT. SpO₂</div>
-          <div class="sval" style="color:var(--blue)">95 <span style="font-size:13px;color:var(--dim)">%</span></div>
-          <div class="ssub2" data-tr="MİN. %91 (ALÇALMA)" data-en="MIN 91% (DESCENT)">MİN. %91 (ALÇALMA)</div>
-        </div>
-        <div class="stat" style="border-top:3px solid var(--amber)">
-          <div class="slbl" data-tr="ORTALAMA HRV" data-en="MEAN HRV">ORTALAMA HRV</div>
-          <div class="sval" style="color:var(--amber)">42 <span style="font-size:13px;color:var(--dim)">MS</span></div>
-          <div class="ssub2" data-tr="BAZ DEĞERİNİN %8 ALTINDA" data-en="−8% BELOW BASELINE">BAZ DEĞERİNİN %8 ALTINDA</div>
-        </div>
+    <!-- ══ BİYOMETRİK ══ -->
+    <div id="bio" class="section">
+      <div class="shead"><div><div class="stitle" data-tr="BİYOMETRİK GÖRSELLEŞTİRME" data-en="BIOMETRIC VISUALIZATION">BİYOMETRİK GÖRSELLEŞTİRME</div><div class="ssub" data-tr="UÇUŞ FİZYOLOJİK PARAMETRE ANALİZİ · 02 NİS 2026" data-en="FLIGHT PHYSIOLOGICAL PARAMETER ANALYSIS · 02 APR 2026">UÇUŞ FİZYOLOJİK PARAMETRE ANALİZİ · 02 NİS 2026</div></div></div>
+      <div class="g3">
+        <div class="stat" style="border-top:3px solid var(--green)"><div class="s-lbl" data-tr="ORT. KALP ATIŞI" data-en="AVG HEART RATE">ORT. KALP ATIŞI</div><div class="s-val" style="color:var(--green)">78 <span style="font-size:13px;color:var(--dim)" data-tr="ATM/DAK" data-en="BPM">ATM/DAK</span></div><div class="s-sub" data-tr="MAK. 112 (YAKLAŞMA)" data-en="MAX 112 BPM (APPROACH)">MAK. 112 (YAKLAŞMA)</div></div>
+        <div class="stat" style="border-top:3px solid var(--blue)"><div class="s-lbl" data-tr="ORT. SpO₂" data-en="AVG SpO₂">ORT. SpO₂</div><div class="s-val" style="color:var(--blue)">95 <span style="font-size:13px;color:var(--dim)">%</span></div><div class="s-sub" data-tr="MİN. %91 (ALÇALMA)" data-en="MIN 91% (DESCENT)">MİN. %91 (ALÇALMA)</div></div>
+        <div class="stat" style="border-top:3px solid var(--amber)"><div class="s-lbl" data-tr="ORTALAMA HRV" data-en="MEAN HRV">ORTALAMA HRV</div><div class="s-val" style="color:var(--amber)">42 <span style="font-size:13px;color:var(--dim)">MS</span></div><div class="s-sub" data-tr="BAZ DEĞERİNİN %8 ALTINDA" data-en="−8% BELOW BASELINE">BAZ DEĞERİNİN %8 ALTINDA</div></div>
       </div>
       <div class="g2">
         <div class="panel">
           <div class="panel-t"><span data-tr="SENSÖR PARAMETRELERİ" data-en="SENSOR PARAMETERS">SENSÖR PARAMETRELERİ</span></div>
-          <div class="brow">
-            <div class="bicon" style="background:var(--green-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#1A7A3F" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-            <div style="flex:1"><div class="bname" data-tr="KALP ATIŞI (KA)" data-en="HEART RATE (HR)">KALP ATIŞI (KA)</div><div class="bdet" data-tr="ORT. 78 ATM/DAK · MAK. 112 (YAKLAŞMA)" data-en="AVG 78 BPM · MAX 112 BPM (APPROACH)">ORT. 78 ATM/DAK · MAK. 112 (YAKLAŞMA)</div></div>
-            <div class="bbadge" style="background:var(--green-bg);color:var(--green);border-color:var(--green-bd)" data-tr="NORMAL" data-en="NORMAL">NORMAL</div>
-          </div>
-          <div class="brow">
-            <div class="bicon" style="background:var(--blue-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#1A6FB5" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-            <div style="flex:1"><div class="bname" data-tr="SpO₂ — OKSİJEN DOYGUNLUĞU" data-en="SpO₂ — OXYGEN SATURATION">SpO₂ — OKSİJEN DOYGUNLUĞU</div><div class="bdet" data-tr="ORT. %95 · MİN. %91 (ALÇALMA FAZI)" data-en="AVG 95% · MIN 91% (DESCENT PHASE)">ORT. %95 · MİN. %91 (ALÇALMA FAZI)</div></div>
-            <div class="bbadge" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd)" data-tr="İYİ" data-en="GOOD">İYİ</div>
-          </div>
-          <div class="brow">
-            <div class="bicon" style="background:var(--amber-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#92600A" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <div style="flex:1"><div class="bname" data-tr="HRV — KALP ATIŞI DEĞİŞKENLİĞİ" data-en="HRV — HEART RATE VARIABILITY">HRV — KALP ATIŞI DEĞİŞKENLİĞİ</div><div class="bdet" data-tr="ORT. 42MS · KİŞİSEL NORMUN %8 ALTINDA" data-en="MEAN 42MS · 8% BELOW PERSONAL NORM">ORT. 42MS · KİŞİSEL NORMUN %8 ALTINDA</div></div>
-            <div class="bbadge" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)" data-tr="DİKKAT" data-en="CAUTION">DİKKAT</div>
-          </div>
-          <div class="brow">
-            <div class="bicon" style="background:var(--teal-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#0D7077" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-            <div style="flex:1"><div class="bname" data-tr="UÇUŞ ÖNCESİ UYKU KALİTESİ" data-en="PRE-FLIGHT SLEEP QUALITY">UÇUŞ ÖNCESİ UYKU KALİTESİ</div><div class="bdet" data-tr="6.8 SAAT · REM ORANI %18" data-en="6.8 HRS · REM RATIO 18%">6.8 SAAT · REM ORANI %18</div></div>
-            <div class="bbadge" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)" data-tr="ORTA" data-en="MODERATE">ORTA</div>
-          </div>
-          <div class="brow">
-            <div class="bicon" style="background:var(--red-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-            <div style="flex:1"><div class="bname" data-tr="STRES ENDEKSİ" data-en="STRESS INDEX">STRES ENDEKSİ</div><div class="bdet" data-tr="SEYAHAT DÜŞÜK · YAKLAŞMA YÜKSEK (81/100)" data-en="LOW CRUISE · HIGH APPROACH (81/100)">SEYAHAT DÜŞÜK · YAKLAŞMA YÜKSEK (81/100)</div></div>
-            <div class="bbadge" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd)" data-tr="DEĞİŞKEN" data-en="VARIABLE">DEĞİŞKEN</div>
-          </div>
+          <div class="brow"><div class="bicon" style="background:var(--green-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#1A7A3F" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div style="flex:1"><div class="bname" data-tr="KALP ATIŞI (KA)" data-en="HEART RATE (HR)">KALP ATIŞI (KA)</div><div class="bdet" data-tr="ORT. 78 ATM/DAK · MAK. 112 (YAKLAŞMA)" data-en="AVG 78 BPM · MAX 112 BPM (APPROACH)">ORT. 78 ATM/DAK · MAK. 112 (YAKLAŞMA)</div></div><div class="bbadge" style="background:var(--green-bg);color:var(--green);border-color:var(--green-bd)" data-tr="NORMAL" data-en="NORMAL">NORMAL</div></div>
+          <div class="brow"><div class="bicon" style="background:var(--blue-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#1A6FB5" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div style="flex:1"><div class="bname" data-tr="SpO₂ — OKSİJEN DOYGUNLUĞU" data-en="SpO₂ — OXYGEN SATURATION">SpO₂ — OKSİJEN DOYGUNLUĞU</div><div class="bdet" data-tr="ORT. %95 · MİN. %91 (ALÇALMA)" data-en="AVG 95% · MIN 91% (DESCENT)">ORT. %95 · MİN. %91 (ALÇALMA)</div></div><div class="bbadge" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd)" data-tr="İYİ" data-en="GOOD">İYİ</div></div>
+          <div class="brow"><div class="bicon" style="background:var(--amber-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#92600A" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div style="flex:1"><div class="bname" data-tr="HRV — KALP ATIŞI DEĞİŞKENLİĞİ" data-en="HRV — HEART RATE VARIABILITY">HRV — KALP ATIŞI DEĞİŞKENLİĞİ</div><div class="bdet" data-tr="ORT. 42MS · KİŞİSEL NORMUN %8 ALTINDA" data-en="MEAN 42MS · 8% BELOW PERSONAL NORM">ORT. 42MS · KİŞİSEL NORMUN %8 ALTINDA</div></div><div class="bbadge" style="background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)" data-tr="DİKKAT" data-en="CAUTION">DİKKAT</div></div>
+          <div class="brow"><div class="bicon" style="background:var(--red-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div style="flex:1"><div class="bname" data-tr="STRES ENDEKSİ" data-en="STRESS INDEX">STRES ENDEKSİ</div><div class="bdet" data-tr="SEYAHAT DÜŞÜK · YAKLAŞMA YÜKSEK (81/100)" data-en="LOW CRUISE · HIGH APPROACH (81/100)">SEYAHAT DÜŞÜK · YAKLAŞMA YÜKSEK (81/100)</div></div><div class="bbadge" style="background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd)" data-tr="DEĞİŞKEN" data-en="VARIABLE">DEĞİŞKEN</div></div>
         </div>
         <div class="panel">
           <div class="panel-t"><span data-tr="FAZ BAZLI STRES PROFİLİ" data-en="PHASE-BASED STRESS PROFILE">FAZ BAZLI STRES PROFİLİ</span></div>
-          <div style="margin-bottom:14px;">
-            <div class="bbar-row"><span class="bbar-lbl" data-tr="KALKIŞ" data-en="TAKEOFF">KALKIŞ</span><div class="bbar-bg"><div class="bbar-fill" style="width:55%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">55</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" data-tr="TIRMANMA" data-en="CLIMB">TIRMANMA</span><div class="bbar-bg"><div class="bbar-fill" style="width:42%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">42</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" data-tr="SEYAHAT" data-en="CRUISE">SEYAHAT</span><div class="bbar-bg"><div class="bbar-fill" style="width:28%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">28</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" data-tr="ALÇALMA" data-en="DESCENT">ALÇALMA</span><div class="bbar-bg"><div class="bbar-fill" style="width:62%;background:#92600A"></div></div><span class="bbar-val" style="color:#92600A">62</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" data-tr="YAKLAŞMA" data-en="APPROACH">YAKLAŞMA</span><div class="bbar-bg"><div class="bbar-fill" style="width:81%;background:#B91C1C"></div></div><span class="bbar-val" style="color:#B91C1C">81</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" data-tr="İNİŞ" data-en="LANDING">İNİŞ</span><div class="bbar-bg"><div class="bbar-fill" style="width:49%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">49</span></div>
+          <div class="bbar-row"><span class="bbar-lbl" data-tr="KALKIŞ" data-en="TAKEOFF">KALKIŞ</span><div class="bbar-bg"><div class="bbar-fill" style="width:55%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">55</span></div>
+          <div class="bbar-row"><span class="bbar-lbl" data-tr="TIRMANMA" data-en="CLIMB">TIRMANMA</span><div class="bbar-bg"><div class="bbar-fill" style="width:42%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">42</span></div>
+          <div class="bbar-row"><span class="bbar-lbl" data-tr="SEYAHAT" data-en="CRUISE">SEYAHAT</span><div class="bbar-bg"><div class="bbar-fill" style="width:28%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">28</span></div>
+          <div class="bbar-row"><span class="bbar-lbl" data-tr="ALÇALMA" data-en="DESCENT">ALÇALMA</span><div class="bbar-bg"><div class="bbar-fill" style="width:62%;background:#92600A"></div></div><span class="bbar-val" style="color:#92600A">62</span></div>
+          <div class="bbar-row"><span class="bbar-lbl" data-tr="YAKLAŞMA" data-en="APPROACH">YAKLAŞMA</span><div class="bbar-bg"><div class="bbar-fill" style="width:81%;background:#B91C1C"></div></div><span class="bbar-val" style="color:#B91C1C">81</span></div>
+          <div class="bbar-row"><span class="bbar-lbl" data-tr="İNİŞ" data-en="LANDING">İNİŞ</span><div class="bbar-bg"><div class="bbar-fill" style="width:49%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">49</span></div>
+          <div class="panel-div"></div>
+          <div class="panel-t" style="border:none;padding:0;margin:0 0 8px;" data-tr="KA KRONOLOJİSİ" data-en="HR CHRONOLOGY">KA KRONOLOJİSİ</div>
+          <div class="sparkwrap">
+            <div class="spk" style="height:55%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:62%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:57%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div>
+            <div class="spk" style="height:46%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:43%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:35%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:32%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:30%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:33%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:31%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div>
+            <div class="spk" style="height:52%;background:#92600A66;border:1px solid #92600Aaa"></div><div class="spk" style="height:63%;background:#92600A66;border:1px solid #92600Aaa"></div><div class="spk" style="height:61%;background:#92600A66;border:1px solid #92600Aaa"></div>
+            <div class="spk" style="height:78%;background:#B91C1C88;border:1px solid #B91C1Ccc"></div><div class="spk" style="height:92%;background:#B91C1CCC;border:1px solid #B91C1C"></div><div class="spk" style="height:96%;background:#B91C1CCC;border:1px solid #B91C1C"></div><div class="spk" style="height:88%;background:#B91C1C88;border:1px solid #B91C1Ccc"></div>
+            <div class="spk" style="height:60%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:52%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:47%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div>
           </div>
-          <div style="border-top:1px solid var(--border);padding-top:10px;">
-            <div class="panel-t" style="border:none;padding:0;margin:0 0 8px;" data-tr="KA KRONOLOJİSİ — UÇUŞ FAZLARI" data-en="HR CHRONOLOGY — FLIGHT PHASES">KA KRONOLOJİSİ — UÇUŞ FAZLARI</div>
-            <div class="sparkwrap">
-              <div class="spk" style="height:55%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:62%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:57%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div>
-              <div class="spk" style="height:46%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:43%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:44%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div>
-              <div class="spk" style="height:35%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:32%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:30%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div>
-              <div class="spk" style="height:33%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:31%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div><div class="spk" style="height:34%;background:#1A7A3F66;border:1px solid #1A7A3Faa"></div>
-              <div class="spk" style="height:52%;background:#92600A66;border:1px solid #92600Aaa"></div><div class="spk" style="height:58%;background:#92600A66;border:1px solid #92600Aaa"></div><div class="spk" style="height:63%;background:#92600A66;border:1px solid #92600Aaa"></div><div class="spk" style="height:61%;background:#92600A66;border:1px solid #92600Aaa"></div>
-              <div class="spk" style="height:78%;background:#B91C1C88;border:1px solid #B91C1Ccc"></div><div class="spk" style="height:92%;background:#B91C1CCC;border:1px solid #B91C1C"></div><div class="spk" style="height:96%;background:#B91C1CCC;border:1px solid #B91C1C"></div><div class="spk" style="height:88%;background:#B91C1C88;border:1px solid #B91C1Ccc"></div>
-              <div class="spk" style="height:60%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:52%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div><div class="spk" style="height:47%;background:#1A6FB566;border:1px solid #1A6FB5aa"></div>
-            </div>
-            <div class="spk-labels">
-              <div class="spk-lbl" style="flex:3" data-tr="K/Ş" data-en="T/O">K/Ş</div>
-              <div class="spk-lbl" style="flex:3" data-tr="TIR" data-en="CLB">TIR</div>
-              <div class="spk-lbl" style="flex:6" data-tr="SEY" data-en="CRZ">SEY</div>
-              <div class="spk-lbl" style="flex:4" data-tr="ALC" data-en="DES">ALC</div>
-              <div class="spk-lbl" style="flex:4" data-tr="YAK" data-en="APP">YAK</div>
-              <div class="spk-lbl" style="flex:3" data-tr="İNİŞ" data-en="LDG">İNİŞ</div>
-            </div>
+          <div class="spk-labels">
+            <div class="spk-lbl" style="flex:3" data-tr="K/Ş" data-en="T/O">K/Ş</div><div class="spk-lbl" style="flex:4" data-tr="TIR" data-en="CLB">TIR</div><div class="spk-lbl" style="flex:7" data-tr="SEY" data-en="CRZ">SEY</div><div class="spk-lbl" style="flex:3" data-tr="ALC" data-en="DES">ALC</div><div class="spk-lbl" style="flex:4" data-tr="YAK" data-en="APP">YAK</div><div class="spk-lbl" style="flex:3" data-tr="İNİŞ" data-en="LDG">İNİŞ</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ═══════════════════════════════════ FAZ ANALİZİ ═══════════════════════════════════ -->
-    <div id="phases" class="section">
-      <div class="shead"><div><div class="stitle" data-tr="FAZ ANALİZİ" data-en="PHASE ANALYSIS">FAZ ANALİZİ</div><div class="ssub" data-tr="UÇUŞ SEGMENT PERFORMANSI · LTBA → LTBJ · 02 NİS 2026" data-en="FLIGHT SEGMENT PERFORMANCE · LTBA → LTBJ · 02 APR 2026">UÇUŞ SEGMENT PERFORMANSI · LTBA → LTBJ · 02 NİS 2026</div></div></div>
+    <!-- ══ FAZ ══ -->
+    <div id="phase" class="section">
+      <div class="shead"><div><div class="stitle" data-tr="FAZ ANALİZİ" data-en="PHASE ANALYSIS">FAZ ANALİZİ</div><div class="ssub" data-tr="LTBA → LTBJ · 02 NİS 2026" data-en="LTBA → LTBJ · 02 APR 2026">LTBA → LTBJ · 02 NİS 2026</div></div></div>
       <div class="g2">
         <div class="panel">
           <div class="panel-t"><span data-tr="UÇUŞ FAZI ZAMAN ÇİZELGESİ" data-en="FLIGHT PHASE TIMELINE">UÇUŞ FAZI ZAMAN ÇİZELGESİ</span></div>
           <div class="ptl">
-            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="KALKIŞ" data-en="TAKEOFF">KALKIŞ</div><div class="ptime" data-tr="12:44Z · 8 DAK · PİST 17R LTBA · STRES ENDEKSİ: 55" data-en="12:44Z · 8 MIN · RWY 17R LTBA · STRESS INDEX: 55">12:44Z · 8 DAK · PİST 17R LTBA · STRES ENDEKSİ: 55</div><div class="pbar-bg"><div class="pbar-fill" style="width:55%;background:#1A6FB5"></div></div></div>
-            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="TIRMANMA" data-en="CLIMB">TIRMANMA</div><div class="ptime" data-tr="12:52Z · 18 DAK · FL000→FL220 · STRES ENDEKSİ: 42" data-en="12:52Z · 18 MIN · FL000→FL220 · STRESS INDEX: 42">12:52Z · 18 DAK · FL000→FL220 · STRES ENDEKSİ: 42</div><div class="pbar-bg"><div class="pbar-fill" style="width:42%;background:#1A7A3F"></div></div></div>
-            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="SEYAHAT" data-en="CRUISE">SEYAHAT</div><div class="ptime" data-tr="13:10Z · 62 DAK · FL220 · STRES ENDEKSİ: 28" data-en="13:10Z · 62 MIN · FL220 · STRESS INDEX: 28">13:10Z · 62 DAK · FL220 · STRES ENDEKSİ: 28</div><div class="pbar-bg"><div class="pbar-fill" style="width:28%;background:#1A7A3F"></div></div></div>
-            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="ALÇALMA" data-en="DESCENT">ALÇALMA</div><div class="ptime" data-tr="14:12Z · 14 DAK · FL220→FL000 · STRES ENDEKSİ: 62" data-en="14:12Z · 14 MIN · FL220→FL000 · STRESS INDEX: 62">14:12Z · 14 DAK · FL220→FL000 · STRES ENDEKSİ: 62</div><div class="pbar-bg"><div class="pbar-fill" style="width:62%;background:#92600A"></div></div></div>
-            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="YAKLAŞMA VE İNİŞ" data-en="APPROACH &amp; LANDING">YAKLAŞMA VE İNİŞ</div><div class="ptime" data-tr="14:26Z · 13 DAK · ILS PİST 35 LTBJ · STRES ENDEKSİ: 81" data-en="14:26Z · 13 MIN · ILS RWY 35 LTBJ · STRESS INDEX: 81">14:26Z · 13 DAK · ILS PİST 35 LTBJ · STRES ENDEKSİ: 81</div><div class="pbar-bg"><div class="pbar-fill" style="width:81%;background:#B91C1C"></div></div></div>
+            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="KALKIŞ" data-en="TAKEOFF">KALKIŞ</div><div class="ptime" data-tr="12:44Z · 8 DAK · PİST 17R LTBA · STRES: 55" data-en="12:44Z · 8 MIN · RWY 17R LTBA · STRESS: 55">12:44Z · 8 DAK · PİST 17R LTBA · STRES: 55</div><div class="pbar-bg"><div class="pbar-fill" style="width:55%;background:#1A6FB5"></div></div></div>
+            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="TIRMANMA" data-en="CLIMB">TIRMANMA</div><div class="ptime" data-tr="12:52Z · 18 DAK · FL000→FL220 · STRES: 42" data-en="12:52Z · 18 MIN · FL000→FL220 · STRESS: 42">12:52Z · 18 DAK · FL000→FL220 · STRES: 42</div><div class="pbar-bg"><div class="pbar-fill" style="width:42%;background:#1A7A3F"></div></div></div>
+            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="SEYAHAT" data-en="CRUISE">SEYAHAT</div><div class="ptime" data-tr="13:10Z · 62 DAK · FL220 · STRES: 28" data-en="13:10Z · 62 MIN · FL220 · STRESS: 28">13:10Z · 62 DAK · FL220 · STRES: 28</div><div class="pbar-bg"><div class="pbar-fill" style="width:28%;background:#1A7A3F"></div></div></div>
+            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="ALÇALMA" data-en="DESCENT">ALÇALMA</div><div class="ptime" data-tr="14:12Z · 14 DAK · FL220→FL000 · STRES: 62" data-en="14:12Z · 14 MIN · FL220→FL000 · STRESS: 62">14:12Z · 14 DAK · FL220→FL000 · STRES: 62</div><div class="pbar-bg"><div class="pbar-fill" style="width:62%;background:#92600A"></div></div></div>
+            <div class="pitem hi"><div class="pdot"></div><div class="pname" data-tr="YAKLAŞMA VE İNİŞ" data-en="APPROACH &amp; LANDING">YAKLAŞMA VE İNİŞ</div><div class="ptime" data-tr="14:26Z · 13 DAK · ILS PİST 35 LTBJ · STRES: 81" data-en="14:26Z · 13 MIN · ILS RWY 35 LTBJ · STRESS: 81">14:26Z · 13 DAK · ILS PİST 35 LTBJ · STRES: 81</div><div class="pbar-bg"><div class="pbar-fill" style="width:81%;background:#B91C1C"></div></div></div>
           </div>
         </div>
         <div class="panel">
           <div class="panel-t"><span data-tr="YAPAY ZEKA ÖNGÖRÜ MODÜLÜ" data-en="AI INSIGHT MODULE">YAPAY ZEKA ÖNGÖRÜ MODÜLÜ</span></div>
-          <div class="insight"><div class="insight-tag" data-tr="▸ PATTERN TESPİT EDİLDİ" data-en="▸ PATTERN DETECTED">▸ PATTERN TESPİT EDİLDİ</div><div class="insight-txt" data-tr="YAKLAŞMA FAZINDA KA KİŞİSEL ORTALAMAYI <span>%39</span> AŞTI. AYNI PROFİL 28 MAR LTBA–LTAI SEKTÖRÜNDE DE GÖZLEMLENDI. ALÇALMA BAŞLAMADAN ÖNCE 2 DAKİKALIK HAZIRLIK PROTOKOLÜ DENENEBİLİR." data-en="APPROACH PHASE HR EXCEEDED PERSONAL AVERAGE BY <span>39%</span>. SAME PROFILE OBSERVED ON 28 MAR LTBA–LTAI SECTOR. CONSIDER 2-MIN PREPARATION PROTOCOL BEFORE TOP-OF-DESCENT.">YAKLAŞMA FAZINDA KA KİŞİSEL ORTALAMAYI <span>%39</span> AŞTI. AYNI PROFİL 28 MAR LTBA–LTAI SEKTÖRÜNDE DE GÖZLEMLENDI. ALÇALMA BAŞLAMADAN ÖNCE 2 DAKİKALIK HAZIRLIK PROTOKOLÜ DENENEBİLİR.</div></div>
-          <div class="insight"><div class="insight-tag" data-tr="▸ TREND UYARISI" data-en="▸ TREND ALERT">▸ TREND UYARISI</div><div class="insight-txt" data-tr="BU AY HRV KİŞİSEL NORMUN <span>%12 ALTINDA</span>. UÇUŞ ÖNCESİ UYKU KALİTESİ DÜŞÜK (6.8 SAAT, REM %18). SONRAKİ 7 GÜN UYKU DÖNGÜSÜNİ İZLEMENİZ ÖNERİLİR." data-en="HRV THIS MONTH <span>12% BELOW</span> PERSONAL NORM. PRE-FLIGHT SLEEP QUALITY SUBOPTIMAL (6.8H, REM 18%). RECOMMEND MONITORING SLEEP CYCLE FOR NEXT 7 DAYS.">BU AY HRV KİŞİSEL NORMUN <span>%12 ALTINDA</span>. UÇUŞ ÖNCESİ UYKU KALİTESİ DÜŞÜK (6.8 SAAT, REM %18). SONRAKİ 7 GÜN UYKU DÖNGÜSÜNİ İZLEMENİZ ÖNERİLİR.</div></div>
-          <div class="insight"><div class="insight-tag" data-tr="▸ EĞİTİM ÖNERİSİ" data-en="▸ TRAINING RECOMMENDATION">▸ EĞİTİM ÖNERİSİ</div><div class="insight-txt" data-tr="SİMÜLATÖR SEANSLARI ÖNERİLİR: YOĞUN TRAFİK YAKLAŞMA SENARYOLARI. HEDEF: LTBJ ILS CAT I YAN RÜZGAR KOŞULLARI." data-en="SIMULATOR SESSIONS SUGGESTED: HIGH-DENSITY TRAFFIC APPROACH SCENARIOS. TARGET: LTBJ ILS CAT I UNDER CROSSWIND CONDITIONS.">SİMÜLATÖR SEANSLARI ÖNERİLİR: YOĞUN TRAFİK YAKLAŞMA SENARYOLARI. HEDEF: LTBJ ILS CAT I YAN RÜZGAR KOŞULLARI.</div></div>
+          <div class="insight"><div class="ins-tag" data-tr="▸ PATTERN TESPİT EDİLDİ" data-en="▸ PATTERN DETECTED">▸ PATTERN TESPİT EDİLDİ</div><div class="ins-txt" data-tr="YAKLAŞMA FAZINDA KA KİŞİSEL ORTALAMAYI <span>%39</span> AŞTI. AYNI PROFİL 28 MAR LTBA–LTAI SEKTÖRÜNDE DE GÖZLEMLENDI." data-en="APPROACH PHASE HR EXCEEDED PERSONAL AVERAGE BY <span>39%</span>. SAME PROFILE OBSERVED ON 28 MAR LTBA–LTAI SECTOR.">YAKLAŞMA FAZINDA KA KİŞİSEL ORTALAMAYI <span>%39</span> AŞTI. AYNI PROFİL 28 MAR LTBA–LTAI SEKTÖRÜNDE DE GÖZLEMLENDI.</div></div>
+          <div class="insight"><div class="ins-tag" data-tr="▸ TREND UYARISI" data-en="▸ TREND ALERT">▸ TREND UYARISI</div><div class="ins-txt" data-tr="BU AY HRV KİŞİSEL NORMUN <span>%12 ALTINDA</span>. UÇUŞ ÖNCESİ UYKU KALİTESİ DÜŞÜK (6.8 SAAT, REM %18). SONRAKİ 7 GÜN UYKU DÖNGÜSÜNİ İZLEMENİZ ÖNERİLİR." data-en="HRV THIS MONTH <span>12% BELOW</span> PERSONAL NORM. PRE-FLIGHT SLEEP QUALITY SUBOPTIMAL (6.8H, REM 18%). RECOMMEND MONITORING SLEEP FOR NEXT 7 DAYS.">BU AY HRV KİŞİSEL NORMUN <span>%12 ALTINDA</span>. UÇUŞ ÖNCESİ UYKU KALİTESİ DÜŞÜK (6.8 SAAT, REM %18). SONRAKİ 7 GÜN UYKU DÖNGÜSÜNİ İZLEMENİZ ÖNERİLİR.</div></div>
+          <div class="insight"><div class="ins-tag" data-tr="▸ EĞİTİM ÖNERİSİ" data-en="▸ TRAINING RECOMMENDATION">▸ EĞİTİM ÖNERİSİ</div><div class="ins-txt" data-tr="SİMÜLATÖR SEANSLARI ÖNERİLİR: YOĞUN TRAFİK YAKLAŞMA SENARYOLARI. HEDEF: LTBJ ILS CAT I YAN RÜZGAR KOŞULLARI." data-en="SIMULATOR SESSIONS SUGGESTED: HIGH-DENSITY TRAFFIC APPROACH SCENARIOS. TARGET: LTBJ ILS CAT I CROSSWIND CONDITIONS.">SİMÜLATÖR SEANSLARI ÖNERİLİR: YOĞUN TRAFİK YAKLAŞMA SENARYOLARI. HEDEF: LTBJ ILS CAT I YAN RÜZGAR KOŞULLARI.</div></div>
         </div>
       </div>
     </div>
 
-    <!-- ═══════════════════════════════════ DEĞERLENDİRME ═══════════════════════════════════ -->
+    <!-- ══ DEĞERLENDİRME ══ -->
     <div id="reflect" class="section">
-      <div class="shead"><div><div class="stitle" data-tr="UÇUŞ SONU DEĞERLENDİRME" data-en="POST-FLIGHT DEBRIEFING">UÇUŞ SONU DEĞERLENDİRME</div><div class="ssub" data-tr="KİŞİSEL NOTLAR · ŞİFRELİ · YALNIZCA YEREL DEPOLAMA" data-en="PERSONAL REFLECTIVE NOTES · ENCRYPTED · LOCAL STORAGE ONLY">KİŞİSEL NOTLAR · ŞİFRELİ · YALNIZCA YEREL DEPOLAMA</div></div></div>
+      <div class="shead"><div><div class="stitle" data-tr="UÇUŞ SONU DEĞERLENDİRME" data-en="POST-FLIGHT DEBRIEFING">UÇUŞ SONU DEĞERLENDİRME</div><div class="ssub" data-tr="KİŞİSEL NOTLAR · ŞİFRELİ · YALNIZCA YEREL DEPOLAMA" data-en="PERSONAL NOTES · ENCRYPTED · LOCAL STORAGE ONLY">KİŞİSEL NOTLAR · ŞİFRELİ · YALNIZCA YEREL DEPOLAMA</div></div></div>
       <div class="g2">
         <div class="panel">
           <div class="panel-t"><span data-tr="YAPILANDIRILMIŞ ÖZ DEĞERLENDİRME" data-en="STRUCTURED SELF-ASSESSMENT">YAPILANDIRILMIŞ ÖZ DEĞERLENDİRME</span></div>
           <div class="rq"><label data-tr="S1 — BU UÇUŞTA EN İYİ YÖNETTİĞİNİZ AN?" data-en="Q1 — BEST MANAGED MOMENT THIS FLIGHT?">S1 — BU UÇUŞTA EN İYİ YÖNETTİĞİNİZ AN?</label><textarea rows="3" placeholder="Notlarınızı girin..." data-placeholder-tr="Notlarınızı girin..." data-placeholder-en="Enter your notes..."></textarea></div>
           <div class="rq"><label data-tr="S2 — BASKI VEYA BELİRSİZLİK ANI?" data-en="Q2 — MOMENT OF PRESSURE OR UNCERTAINTY?">S2 — BASKI VEYA BELİRSİZLİK ANI?</label><textarea rows="3" placeholder="Notlarınızı girin..." data-placeholder-tr="Notlarınızı girin..." data-placeholder-en="Enter your notes..."></textarea></div>
           <div class="rq"><label data-tr="S3 — FARKLI NE YAPARDINIS?" data-en="Q3 — WHAT WOULD YOU DO DIFFERENTLY?">S3 — FARKLI NE YAPARDINIS?</label><textarea rows="3" placeholder="Notlarınızı girin..." data-placeholder-tr="Notlarınızı girin..." data-placeholder-en="Enter your notes..."></textarea></div>
-          <button onclick="saveNote(this)" style="width:100%;background:var(--navy);border:none;color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:9px;border-radius:3px;cursor:pointer;font-weight:600;margin-top:4px;" data-tr="YEREL DEPOLAMAYA KAYDET" data-en="SAVE TO LOCAL STORAGE">YEREL DEPOLAMAYA KAYDET</button>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;margin-top:6px;" data-tr="NOTLAR YALNIZCA BU CİHAZDA KALIR — HİÇBİR ZAMAN İLETİLMEZ" data-en="NOTES REMAIN ON THIS DEVICE ONLY — NEVER TRANSMITTED">NOTLAR YALNIZCA BU CİHAZDA KALIR — HİÇBİR ZAMAN İLETİLMEZ</div>
+          <button onclick="saveNote(this)" style="width:100%;background:var(--navy);border:none;color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:9px;border-radius:3px;cursor:pointer;font-weight:600;" data-tr="YEREL DEPOLAMAYA KAYDET" data-en="SAVE TO LOCAL STORAGE">YEREL DEPOLAMAYA KAYDET</button>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;margin-top:6px;" data-tr="NOTLAR YALNIZCA BU CİHAZDA KALIR" data-en="NOTES REMAIN ON THIS DEVICE ONLY">NOTLAR YALNIZCA BU CİHAZDA KALIR</div>
         </div>
         <div class="panel">
           <div class="panel-t"><span data-tr="BECERİ GELİŞİMİ VE TREND" data-en="SKILL DEVELOPMENT &amp; TREND">BECERİ GELİŞİMİ VE TREND</span></div>
-          <div class="insight" style="background:var(--blue-bg);border-color:var(--blue-bd);border-left-color:var(--navy)"><div class="insight-tag" style="color:var(--navy)" data-tr="▸ ÖNERİLEN ODAK ALANI" data-en="▸ RECOMMENDED FOCUS AREA">▸ ÖNERİLEN ODAK ALANI</div><div class="insight-txt" data-tr="Biyometrik verilerine göre bu ay öncelikli alan <span>YAKLAŞMA FAZI YÖNETİMİ</span>. Yoğun trafik ve ILS prosedürleriyle simülatör seansları önerilir." data-en="Based on biometric data, <span>APPROACH PHASE MANAGEMENT</span> is the priority for this month. Simulator sessions with dense traffic and ILS procedures are recommended.">Biyometrik verilerine göre bu ay öncelikli alan <span>YAKLAŞMA FAZI YÖNETİMİ</span>. Yoğun trafik ve ILS prosedürleriyle simülatör seansları önerilir.</div></div>
-          <div style="margin-top:14px;"><div class="panel-t" style="border:none;padding:0;margin:0 0 10px;" data-tr="UÇUŞ MEMNUNİYET PUANI" data-en="FLIGHT SATISFACTION RATING">UÇUŞ MEMNUNİYET PUANI</div><div style="display:flex;gap:6px;" id="stars"><span onclick="rate(1)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(2)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(3)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(4)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(5)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span></div></div>
-          <div style="margin-top:14px;"><div class="panel-t" style="border:none;padding:0;margin:0 0 10px;" data-tr="AYLIK SKOR TRENDI" data-en="MONTHLY SCORE TREND">AYLIK SKOR TRENDI</div>
-            <div class="bbar-row"><span class="bbar-lbl" style="width:40px;font-size:9px;">KAS</span><div class="bbar-bg"><div class="bbar-fill" style="width:68%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">68</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" style="width:40px;font-size:9px;">ARA</span><div class="bbar-bg"><div class="bbar-fill" style="width:72%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">72</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" style="width:40px;font-size:9px;">OCA</span><div class="bbar-bg"><div class="bbar-fill" style="width:75%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">75</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" style="width:40px;font-size:9px;">ŞUB</span><div class="bbar-bg"><div class="bbar-fill" style="width:79%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">79</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" style="width:40px;font-size:9px;">MAR</span><div class="bbar-bg"><div class="bbar-fill" style="width:80%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">80</span></div>
-            <div class="bbar-row"><span class="bbar-lbl" style="width:40px;font-size:9px;">NİS</span><div class="bbar-bg"><div class="bbar-fill" style="width:82%;background:#1D3557"></div></div><span class="bbar-val" style="color:#1D3557">82</span></div>
+          <div class="insight" style="background:var(--blue-bg);border-color:var(--blue-bd);border-left-color:var(--navy)"><div class="ins-tag" style="color:var(--navy)" data-tr="▸ ÖNERİLEN ODAK ALANI" data-en="▸ RECOMMENDED FOCUS AREA">▸ ÖNERİLEN ODAK ALANI</div><div class="ins-txt" data-tr="Bu ay öncelikli alan <span>YAKLAŞMA FAZI YÖNETİMİ</span>. Yoğun trafik ve ILS prosedürleriyle simülatör seansları önerilir." data-en="Priority area this month: <span>APPROACH PHASE MANAGEMENT</span>. Simulator sessions with dense traffic and ILS procedures recommended.">Bu ay öncelikli alan <span>YAKLAŞMA FAZI YÖNETİMİ</span>. Yoğun trafik ve ILS prosedürleriyle simülatör seansları önerilir.</div></div>
+          <div style="margin-top:12px;"><div class="panel-t" style="border:none;padding:0;margin:0 0 10px;" data-tr="UÇUŞ MEMNUNİYET PUANI" data-en="FLIGHT SATISFACTION RATING">UÇUŞ MEMNUNİYET PUANI</div><div style="display:flex;gap:6px;" id="stars"><span onclick="rate(1)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(2)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(3)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(4)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span><span onclick="rate(5)" style="font-size:22px;cursor:pointer;color:#C8D0DC;font-family:var(--mono)">★</span></div></div>
+          <div style="margin-top:12px;"><div class="panel-t" style="border:none;padding:0;margin:0 0 10px;" data-tr="AYLIK SKOR TRENDI" data-en="MONTHLY SCORE TREND">AYLIK SKOR TRENDI</div>
+            <div class="bbar-row"><span class="bbar-lbl" style="width:36px">KAS</span><div class="bbar-bg"><div class="bbar-fill" style="width:68%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">68</span></div>
+            <div class="bbar-row"><span class="bbar-lbl" style="width:36px">ARA</span><div class="bbar-bg"><div class="bbar-fill" style="width:72%;background:#1A6FB5"></div></div><span class="bbar-val" style="color:#1A6FB5">72</span></div>
+            <div class="bbar-row"><span class="bbar-lbl" style="width:36px">OCA</span><div class="bbar-bg"><div class="bbar-fill" style="width:75%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">75</span></div>
+            <div class="bbar-row"><span class="bbar-lbl" style="width:36px">ŞUB</span><div class="bbar-bg"><div class="bbar-fill" style="width:79%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">79</span></div>
+            <div class="bbar-row"><span class="bbar-lbl" style="width:36px">MAR</span><div class="bbar-bg"><div class="bbar-fill" style="width:80%;background:#1A7A3F"></div></div><span class="bbar-val" style="color:#1A7A3F">80</span></div>
+            <div class="bbar-row"><span class="bbar-lbl" style="width:36px;color:var(--navy);font-weight:700">NİS</span><div class="bbar-bg"><div class="bbar-fill" style="width:82%;background:#1D3557"></div></div><span class="bbar-val" style="color:#1D3557">82</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ═══════════════════════════════════ GEÇMİŞ ═══════════════════════════════════ -->
-    <div id="history" class="section">
+    <!-- ══ GEÇMİŞ ══ -->
+    <div id="hist" class="section">
       <div class="shead"><div><div class="stitle" data-tr="UÇUŞ GEÇMİŞİ" data-en="FLIGHT HISTORY">UÇUŞ GEÇMİŞİ</div><div class="ssub" data-tr="KİŞİSEL KAYITLAR · 5 GİRİŞ · YEREL VERİTABANI" data-en="PERSONAL RECORDS · 5 ENTRIES · LOCAL DATABASE">KİŞİSEL KAYITLAR · 5 GİRİŞ · YEREL VERİTABANI</div></div></div>
       <div class="panel">
         <div class="panel-t"><span data-tr="SON UÇUŞLAR" data-en="RECENT FLIGHTS">SON UÇUŞLAR</span></div>
@@ -537,24 +469,23 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);width:1024px
 </div>
 
 <script>
-let lang = 'tr';
-function toggleLang(btn) {
-  lang = lang === 'tr' ? 'en' : 'tr';
-  btn.textContent = lang === 'tr' ? 'EN' : 'TR';
-  document.querySelectorAll('[data-tr]').forEach(el => {
-    const val = el.getAttribute('data-' + lang);
-    if (val) el.innerHTML = val;
+let lang='tr';
+function toggleLang(btn){
+  lang=lang==='tr'?'en':'tr';
+  btn.textContent=lang==='tr'?'EN':'TR';
+  document.querySelectorAll('[data-tr]').forEach(el=>{
+    const v=el.getAttribute('data-'+lang);
+    if(v)el.innerHTML=v;
   });
-  document.querySelectorAll('textarea[data-placeholder-tr]').forEach(el => {
-    el.placeholder = el.getAttribute('data-placeholder-' + lang);
+  document.querySelectorAll('textarea[data-placeholder-tr]').forEach(el=>{
+    el.placeholder=el.getAttribute('data-placeholder-'+lang);
   });
-  document.querySelectorAll('.htab').forEach(tab => {
-    const tr = tab.getAttribute('data-tr');
-    const en = tab.getAttribute('data-en');
-    if (tr && en) tab.textContent = lang === 'tr' ? tr : en;
+  document.querySelectorAll('.htab[data-tr]').forEach(t=>{
+    const v=t.getAttribute('data-'+lang);
+    if(v)t.textContent=v;
   });
 }
-function htab(id,el){
+function go(id,el){
   document.querySelectorAll('.htab').forEach(t=>t.classList.remove('active'));
   el.classList.add('active');
   nav(id,null);
@@ -562,46 +493,27 @@ function htab(id,el){
 function nav(id,el){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  if(el){
-    document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));
-    el.classList.add('active');
-  }
+  if(el){document.querySelectorAll('.sitem').forEach(s=>s.classList.remove('active'));el.classList.add('active');}
   document.querySelectorAll('.htab').forEach(t=>{
-    if(t.getAttribute('onclick')&&t.getAttribute('onclick').includes("'"+id+"'"))
-      t.classList.add('active');
-    else t.classList.remove('active');
+    const oc=t.getAttribute('onclick')||'';
+    t.classList.toggle('active',oc.includes("'"+id+"'"));
   });
 }
-function rate(n){
-  document.querySelectorAll('#stars span').forEach((s,i)=>{s.style.color=i<n?'#92600A':'#C8D0DC';});
-}
+function rate(n){document.querySelectorAll('#stars span').forEach((s,i)=>s.style.color=i<n?'#92600A':'#C8D0DC');}
 function saveNote(btn){
-  const key = lang === 'tr' ? 'YEREL DEPOLAMAYA KAYDEDİLDİ' : 'SAVED TO LOCAL STORAGE';
-  const orig = btn.getAttribute('data-' + lang);
-  btn.textContent = '✓ ' + key;
-  btn.style.background='#1A7A3F';
+  const orig=btn.getAttribute('data-'+lang);
+  const msg=lang==='tr'?'✓ KAYDEDİLDİ':'✓ SAVED';
+  btn.textContent=msg;btn.style.background='#1A7A3F';
   setTimeout(()=>{btn.textContent=orig;btn.style.background='var(--navy)';},2000);
 }
 function tick(){
-  const now=new Date();
-  const pad=n=>String(n).padStart(2,'0');
-  const monthsTR=['OCA','ŞUB','MAR','NİS','MAY','HAZ','TEM','AĞU','EYL','EKİ','KAS','ARA'];
-  const monthsEN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  const months = lang === 'tr' ? monthsTR : monthsEN;
-  document.getElementById('clk').textContent=`${pad(now.getUTCDate())} ${months[now.getUTCMonth()]} ${now.getUTCFullYear()} · ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}Z`;
+  const n=new Date(),pad=x=>String(x).padStart(2,'0');
+  const mTR=['OCA','ŞUB','MAR','NİS','MAY','HAZ','TEM','AĞU','EYL','EKİ','KAS','ARA'];
+  const mEN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const m=lang==='tr'?mTR:mEN;
+  document.getElementById('clk').textContent=`${pad(n.getUTCDate())} ${m[n.getUTCMonth()]} ${n.getUTCFullYear()} · ${pad(n.getUTCHours())}:${pad(n.getUTCMinutes())}:${pad(n.getUTCSeconds())}Z`;
 }
 tick();setInterval(tick,1000);
-
-function fillPanels() {
-  const g2 = document.querySelector('#dashboard .g2');
-  if (!g2) return;
-  const top = g2.getBoundingClientRect().top;
-  const vh = window.innerHeight;
-  const remaining = vh - top - 16;
-  if (remaining > 100) g2.style.height = remaining + 'px';
-}
-window.addEventListener('load', fillPanels);
-window.addEventListener('resize', fillPanels);
 </script>
 </body>
 </html>
