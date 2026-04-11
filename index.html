@@ -591,6 +591,17 @@ function tick(){
   document.getElementById('clk').textContent=`${pad(now.getUTCDate())} ${months[now.getUTCMonth()]} ${now.getUTCFullYear()} · ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}Z`;
 }
 tick();setInterval(tick,1000);
+
+function fillPanels() {
+  const g2 = document.querySelector('#dashboard .g2');
+  if (!g2) return;
+  const top = g2.getBoundingClientRect().top;
+  const vh = window.innerHeight;
+  const remaining = vh - top - 16;
+  if (remaining > 100) g2.style.height = remaining + 'px';
+}
+window.addEventListener('load', fillPanels);
+window.addEventListener('resize', fillPanels);
 </script>
 </body>
 </html>
